@@ -188,8 +188,46 @@ var _hmt = _hmt || [];
 <meta property="og:title" content="广东高考投档线查询｜输入分数位次秒配大学·冲稳保 - 珠海生涯规划">
 <meta property="og:description" content="广东2026本科投档线免费查询：输入分数与位次，按冲/稳/保智能匹配大学，数据覆盖广东本科批院校专业组，志愿填报参考利器。">
 <meta property="og:url" content="https://wangtaosong.github.io/first/daxue.html">
+<style id="__loadCss">
+#__loading{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(160deg,#0d162a 0%,#12203a 100%);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ transition:opacity .45s ease;-webkit-transition:opacity .45s ease;}
+#__loading.hide{opacity:0;pointer-events:none;}
+#__loading .ring{width:54px;height:54px;border-radius:50%;border:4px solid #2a3d63;border-top-color:#ffce7e;
+ animation:__spin .9s linear infinite;-webkit-animation:__spin .9s linear infinite;margin-bottom:22px;}
+@keyframes __spin{to{transform:rotate(360deg)}}
+@-webkit-keyframes __spin{to{-webkit-transform:rotate(360deg)}}
+#__loading .t1{font-size:17px;font-weight:700;color:#ffce7e;letter-spacing:.5px;margin-bottom:9px;}
+#__loading .t2{font-size:13px;color:#8fa2c4;line-height:1.7;text-align:center;padding:0 30px;}
+#__loading .dots:after{content:'';animation:__dots 1.4s steps(4,end) infinite;-webkit-animation:__dots 1.4s steps(4,end) infinite;}
+@keyframes __dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@-webkit-keyframes __dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#__loading .bar{width:150px;height:3px;border-radius:2px;background:#2a3d63;margin-top:20px;overflow:hidden;}
+#__loading .bar i{display:block;height:100%;width:40%;border-radius:2px;background:#ffce7e;animation:__slide 1.3s ease-in-out infinite;}
+@keyframes __slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@-webkit-keyframes __slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+</style>
 </head>
 <body>
+<div id="__loading">
+  <div class="ring"></div>
+  <div class="t1">正在加载投档线数据<span class="dots"></span></div>
+  <div class="t2">首次打开需加载广东本科院校专业组数据，请耐心等候</div>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+(function(){
+  window.__hideLoading=function(){
+    var l=document.getElementById('__loading');
+    if(l && !l.classList.contains('hide')){
+      l.classList.add('hide');
+      setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l);},500);
+    }
+  };
+  setTimeout(window.__hideLoading,60000);
+})();
+</script>
+
 <div class="wrap">
   <header>
     <div class="kicker">广东 · 2026 本科投档数据 <i>v8</i><b id="lkTag" style="display:none;font-weight:600;color:var(--gold)"> · 已解锁</b></div>
@@ -623,6 +661,8 @@ try {
     render();
   }
 } catch(e) {}
+
+window.__hideLoading();
 </script>
 <a href="index.html" style="position:fixed;left:14px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;background:#ffce7e;color:#0d162a;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.35)">← 工具箱</a>
 
