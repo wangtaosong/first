@@ -156,8 +156,51 @@ header p{font-size:12px;opacity:.85;margin-top:5px}
 <meta property="og:title" content="全国大学查询工具｜3039所高校档案·按省份/标签筛选 - 珠海生涯规划">
 <meta property="og:description" content="输入校名秒查全国3039所高校深度档案：院校历史、优势专业、保研率、特色班型、填报评价。支持广东置顶、华五/C9/985/211/双一流标签筛选。">
 <meta property="og:url" content="https://wangtaosong.github.io/first/univ.html">
+
+<style id="__loadCss">
+#__loading{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(160deg,#fffdf9 0%,#eef3fb 100%);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ transition:opacity .45s ease;-webkit-transition:opacity .45s ease;}
+#__loading.hide{opacity:0;pointer-events:none;}
+#__loading .ring{width:54px;height:54px;border-radius:50%;border:4px solid #dbe4f5;border-top-color:#2563eb;
+ animation:__spin .9s linear infinite;-webkit-animation:__spin .9s linear infinite;margin-bottom:22px;}
+@keyframes __spin{to{transform:rotate(360deg)}}
+@-webkit-keyframes __spin{to{-webkit-transform:rotate(360deg)}}
+#__loading .t1{font-size:17px;font-weight:700;color:#2563eb;letter-spacing:.5px;margin-bottom:9px;}
+#__loading .t2{font-size:13px;color:#9a8c7a;line-height:1.7;text-align:center;padding:0 30px;}
+#__loading .dots:after{content:'';animation:__dots 1.4s steps(4,end) infinite;-webkit-animation:__dots 1.4s steps(4,end) infinite;}
+@keyframes __dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@-webkit-keyframes __dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#__loading .bar{width:150px;height:3px;border-radius:2px;background:#dbe4f5;margin-top:20px;overflow:hidden;}
+#__loading .bar i{display:block;height:100%;width:40%;border-radius:2px;background:#2563eb;animation:__slide 1.3s ease-in-out infinite;}
+@keyframes __slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@-webkit-keyframes __slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+</style>
+
 </head>
 <body>
+
+<div id="__loading">
+  <div class="ring"></div>
+  <div class="t1">正在加载高校数据<span class="dots"></span></div>
+  <div class="t2">3039所高校档案首次打开需要几秒，马上就好</div>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+(function(){
+  window.__hideLoading=function(){
+    var l=document.getElementById('__loading');
+    if(l && !l.classList.contains('hide')){
+      l.classList.add('hide');
+      setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l);},500);
+    }
+  }
+  // 兜底：12秒后无论如何淡出，防止脚本异常导致遮罩卡住
+  setTimeout(window.__hideLoading,12000);
+})();
+</script>
+
+
 <div class="wrap">
 <header>
   <h1><span class="ic">🎓</span>全国高校查询工具</h1>
@@ -458,6 +501,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.nv'),function(el){
 
 $('totalCnt').textContent=S.length;
 doSearch(); renderProvList();
+try{window.__hideLoading();}catch(e){}
 
 // URL ?s=校名 直接打开该校详情（供投档工具联动；支持带括号招生类型名）
 function resolveByName(raw){
