@@ -101,7 +101,7 @@ body.detail-on .right{padding-top:0}
 <div id="__loading">
   <div class="ring"></div>
   <div class="t1">正在加载专业数据<span class="dots"></span></div>
-  <div class="t2">883个专业详解首次打开需要几秒，马上就好</div>
+  <div class="t2">首次打开需加载883个专业数据，请耐心等候</div>
   <div class="bar"><i></i></div>
 </div>
 <script>
@@ -114,7 +114,7 @@ body.detail-on .right{padding-top:0}
     }
   }
   // 兜底：12秒后无论如何淡出，防止脚本异常导致遮罩卡住
-  setTimeout(window.__hideLoading,12000);
+  setTimeout(window.__hideLoading,60000);
 })();
 </script>
 
